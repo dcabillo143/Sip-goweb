@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sip&Go - Home</title>
+
+    <!-- Load your custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <!-- =========================
+         Navbar
+    ========================== -->
+    <header class="navbar">
+        <div class="logo">☕ Sip&Go</div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('menu') }}">Menu</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+
+            {% if session.get('user') %}
+                {% if session.get('is_admin') %}
+                    <li><a href="{{ url_for('admin') }}">Dashboard</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('my_orders') }}">My Orders</a></li>
+                {% endif %}
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+            {% else %}
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+                <li><a href="{{ url_for('register') }}">Register</a></li>
+            {% endif %}
+        </ul>
+    </header>
+
+    <!-- =========================
+         Hero Section (auto background)
+    ========================== -->
+    <section class="hero" id="hero">
+        <div class="hero-text">
+            <h1>Welcome to Sip&Go</h1>
+            <p>Your quick stop for coffee and snacks</p>
+            <a href="{{ url_for('menu') }}" class="btn">Browse Menu</a>
+        </div>
+    </section>
+
+    <!-- =========================
+         Footer
+    ========================== -->
+    <footer>
+        <p>© 2025 Sip&Go. Powered by caffeine and love.</p>
+    </footer>
+
+    <!-- =========================
+         Background Image Rotator
+    ========================== -->
+    <script>
+        const hero = document.getElementById('hero');
+        const images = [
+            'https://images.unsplash.com/photo-1509042239860-f550ce710b93',
+            'https://images.unsplash.com/photo-1511920170033-f8396924c348',
+            'https://images.unsplash.com/photo-1541167760496-1628856ab772',
+            'https://images.unsplash.com/photo-1510626176961-4b57d4fbad03',
+            'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085'
+        ];
+
+        let current = 0;
+        function changeBackground() {
+            hero.style.backgroundImage = `url('${images[current]}')`;
+            current = (current + 1) % images.length;
+        }
+
+        // First load
+        changeBackground();
+
+        // Change every 6 seconds
+        setInterval(changeBackground, 6000);
+    </script>
+</body>
+</html>

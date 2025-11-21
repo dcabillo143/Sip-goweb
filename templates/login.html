@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Login - Sip&Go</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        :root {
+            --bg: #f8f1e4;
+            --text: #333;
+            --accent: #b07a3f;
+            --card: #fff;
+            --muted: #666;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+        }
+
+        /* ====== Navbar ====== */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 40px;
+            background: transparent;
+        }
+
+        .logo {
+            font-size: 28px; /* bigger for desktop */
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .navbar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: var(--text);
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .navbar a:hover {
+            background: rgba(0,0,0,0.05);
+        }
+
+        /* ====== Hero ====== */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 20px;
+        }
+
+        .hero-text h1 {
+            margin: 8px 0;
+            font-size: 36px; /* bigger heading for desktop */
+        }
+
+        .hero-text p {
+            margin: 0;
+            font-size: 18px;
+            color: var(--muted);
+        }
+
+        /* ====== Card ====== */
+        .register-card {
+            max-width: 500px; /* bigger for desktop */
+            margin: 20px auto;
+            background: var(--card);
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            padding: 30px 30px; /* more padding */
+        }
+
+        .register-card h2 {
+            margin: 0 0 20px;
+            font-size: 24px;
+            color: var(--text);
+        }
+
+        form .form-row {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--muted);
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #e6dcd0;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+            background: #fff;
+        }
+
+        .password-row {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 38px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 4px;
+            color: var(--muted);
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .btn.secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .muted-link {
+            font-size: 14px;
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 10px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .register-card { max-width: 90%; padding: 20px; }
+            .hero-text h1 { font-size: 28px; }
+            .hero-text p { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">☕ Sip&Go</div>
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+            <li><a href="{{ url_for('menu') }}">Menu</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+        </ul>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Welcome back</h1>
+            <p>Log in to your Sip&Go account</p>
+        </div>
+    </section>
+
+    <main class="register-card" role="main" aria-labelledby="login-heading">
+        <h2 id="login-heading">Login</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-messages" style="margin-bottom:12px;">
+                    {% for msg in messages %}
+                        <div style="background:#fff4e6;border:1px solid #f0d8c0;padding:8px;border-radius:6px;color:#6b3b16;font-size:14px;">{{ msg }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('login') }}" method="POST" novalidate>
+            <div class="form-row">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-row password-row">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" placeholder="Enter your password" required minlength="6">
+                <button type="button" class="toggle-password" aria-label="Show password" onclick="togglePassword()">
+                    👁️
+                </button>
+            </div>
+
+            <div class="actions">
+                <button class="btn" type="submit">Login</button>
+                <a class="muted-link" href="{{ url_for('register') }}">Don't have an account? Register</a>
+            </div>
+        </form>
+    </main>
+
+    <footer>
+        <p>© 2025 Sip&Go. Powered by caffeine and love.</p>
+    </footer>
+
+    <script>
+        function togglePassword() {
+            const pw = document.getElementById('password');
+            const btn = document.querySelector('.toggle-password');
+            if (!pw) return;
+            if (pw.type === 'password') {
+                pw.type = 'text';
+                btn.setAttribute('aria-label', 'Hide password');
+                btn.textContent = '🙈';
+            } else {
+                pw.type = 'password';
+                btn.setAttribute('aria-label', 'Show password');
+                btn.textContent = '👁️';
+            }
+        }
+    </script>
+</body>
+</html>
+
+

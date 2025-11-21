@@ -1,0 +1,211 @@
+/* ==============================
+   Global Reset
+============================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #fdfaf6;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ==============================
+   Navbar
+============================== */
+.navbar {
+    background-color: #3e2f1c;
+    color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.navbar a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+/* ==============================
+   Hero Section (Fixed Size)
+============================== */
+.hero {
+    background-image: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+    text-align: center;
+    position: relative;
+    height: 68vh; /* ✅ Full screen height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.hero-text {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 3.2rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.btn {
+    background-color: #d4a373;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    text-decoration: none;
+    font-size: 1rem;
+    border-radius: 25px;
+    transition: background 0.3s;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #b88958;
+}
+
+/* ==============================
+   Menu Section
+============================== */
+.menu-preview {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.menu-preview h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: #3e2f1c;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 280px;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 15px 10px 5px;
+    font-size: 1.2rem;
+    color: #3e2f1c;
+}
+
+.card p {
+    margin: 0 10px 15px;
+    font-size: 0.95rem;
+    color: #666;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* ==============================
+   Footer
+============================== */
+footer {
+    background-color: #3e2f1c;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 0.95rem;
+}
+
+/* ==============================
+   Responsive Design
+============================== */
+@media (max-width: 992px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+    }
+
+    .cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 90%;
+        max-width: 320px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero {
+        height: 80vh; /* Slightly smaller on mobile */
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+}

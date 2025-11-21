@@ -1,0 +1,166 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 { text-align: center; }
+
+        .section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn {
+            padding: 6px 10px;
+            border: none;
+            background: #3498db;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+        }
+
+        .logout {
+            float: right;
+            padding: 8px 15px;
+            background: #e67e22;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .logout:hover { background: #d35400; }
+    </style>
+</head>
+
+<body>
+    <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+    <h1>☕ Admin Dashboard - Sip&Go</h1>
+
+    <!-- =======================================================
+         USERS LIST
+    ======================================================== -->
+    <div class="section">
+        <h2>👤 Users</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Email</th>
+                <th>Admin?</th>
+            </tr>
+
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ "Yes" if user.is_admin else "No" }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- =======================================================
+         MENU ITEMS
+    ======================================================== -->
+    <div class="section">
+        <h2>🍔 Menu Items</h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+            </tr>
+
+            {% for item in items %}
+            <tr>
+                <td>{{ item.id }}</td>
+                <td>{{ item.name }}</td>
+                <td>{{ item.category }}</td>
+                <td>${{ item.price }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- =======================================================
+         ORDERS LIST
+    ======================================================== -->
+    <div class="section">
+        <h2>🛒 Orders</h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.id }}</td>
+                <td>{{ order.customer_email }}</td>
+                <td>{{ order.items }}</td>
+                <td>${{ order.total_price }}</td>
+                <td>{{ order.status }}</td>
+
+                <td>
+                    <form action="{{ url_for('update_order', order_id=order.id) }}" method="POST">
+                        <select name="status">
+                            <option>Pending</option>
+                            <option>Preparing</option>
+                            <option>Ready</option>
+                            <option>Completed</option>
+                        </select>
+                        <button class="btn" type="submit">Update</button>
+                    </form>
+                </td>
+
+                <td>
+                    <a class="btn btn-danger" href="{{ url_for('delete_order', order_id=order.id) }}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body class="bg-light">
+
+<div class="container my-5">
+    <h1 class="text-center mb-4">☕ Admin Dashboard</h1>
+
+    <div class="text-end mb-3">
+        <a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm">Logout</a>
+    </div>
+
+    <!-- ================================================== -->
+    <!-- MENU ITEMS MANAGEMENT -->
+    <!-- ================================================== -->
+    <div class="card mb-5">
+        <div class="card-header bg-dark text-white">
+            <h4>Menu Management</h4>
+        </div>
+        <div class="card-body">
+            <form action="{{ url_for('add_item') }}" method="POST" class="row g-2 mb-4">
+                <div class="col-md-3">
+                    <input type="text" name="name" placeholder="Item Name" class="form-control" required>
+                </div>
+                <div class="col-md-2">
+                    <input type="text" name="category" placeholder="Category" class="form-control">
+                </div>
+                <div class="col-md-2">
+                    <input type="number" step="0.01" name="price" placeholder="Price" class="form-control" required>
+                </div>
+                <div class="col-md-3">
+                    <input type="text" name="description" placeholder="Description" class="form-control">
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-primary w-100">Add Item</button>
+                </div>
+            </form>
+
+            <table class="table table-bordered table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Description</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <form action="{{ url_for('update_item', item_id=item.id) }}" method="POST">
+                            <td>{{ item.id }}</td>
+                            <td><input type="text" name="name" value="{{ item.name }}" class="form-control"></td>
+                            <td><input type="text" name="category" value="{{ item.category }}" class="form-control"></td>
+                            <td><input type="number" step="0.01" name="price" value="{{ item.price }}" class="form-control"></td>
+                            <td><input type="text" name="description" value="{{ item.description }}" class="form-control"></td>
+                            <td>
+                                <button class="btn btn-success btn-sm">Update</button>
+                                <a href="{{ url_for('delete_item', item_id=item.id) }}" class="btn btn-danger btn-sm">Delete</a>
+                            </td>
+                        </form>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ================================================== -->
+    <!-- ORDERS MANAGEMENT -->
+    <!-- ================================================== -->
+    <div class="card mb-5">
+        <div class="card-header bg-dark text-white">
+            <h4>Orders Management</h4>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer Email</th>
+                        <th>Items</th>
+                        <th>Total Price</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <form action="{{ url_for('update_order', order_id=order.id) }}" method="POST">
+                            <td>{{ order.id }}</td>
+                            <td>{{ order.customer_email }}</td>
+                            <td>{{ order.items }}</td>
+                            <td>${{ '%.2f'|format(order.total_price) }}</td>
+                            <td>
+                                <select name="status" class="form-select">
+                                    <option value="Pending" {% if order.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                    <option value="Ready" {% if order.status == 'Ready' %}selected{% endif %}>Ready</option>
+                                    <option value="Completed" {% if order.status == 'Completed' %}selected{% endif %}>Completed</option>
+                                    <option value="Canceled" {% if order.status == 'Canceled' %}selected{% endif %}>Canceled</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button class="btn btn-success btn-sm">Update</button>
+                                <a href="{{ url_for('delete_order', order_id=order.id) }}" class="btn btn-danger btn-sm">Delete</a>
+                            </td>
+                        </form>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ================================================== -->
+    <!-- USERS LIST -->
+    <!-- ================================================== -->
+    <div class="card">
+        <div class="card-header bg-dark text-white">
+            <h4>Registered Users</h4>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Email</th>
+                        <th>Admin</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{% if user.is_admin %}✅{% else %}❌{% endif %}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

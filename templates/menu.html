@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Menu - Sip&Go</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  <style>
+    /* Basic style for cart */
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      width: 250px;
+      padding: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .price {
+      font-weight: bold;
+      margin: 8px 0;
+      font-size: 1.1rem;
+      color: #2c3e50;
+    }
+    .btn {
+      background-color: #3498db;
+      color: white;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: auto;
+      font-weight: bold;
+    }
+    .btn:hover {
+      background-color: #2980b9;
+    }
+    .cart {
+      margin-top: 40px;
+      border-top: 2px solid #ddd;
+      padding-top: 20px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cart h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    .cart-items {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 15px;
+    }
+    .cart-items li {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .cart-total {
+      font-weight: bold;
+      font-size: 1.2rem;
+      text-align: right;
+      margin-bottom: 20px;
+    }
+    .order-btn {
+      display: block;
+      margin: 0 auto;
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1.1rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .order-btn:hover {
+      background-color: #2ecc71;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">☕ Sip&Go</div>
+
+    <ul class="nav-links">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('menu') }}">Menu</a></li>
+      <li><a href="{{ url_for('about') }}">About</a></li>
+      <li><a href="{{ url_for('contact') }}">Contact</a></li>
+    </ul>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Our Menu</h1>
+      <p>Discover your favorite drinks and snacks at Sip&Go.</p>
+    </div>
+  </section>
+
+  <section class="menu-preview">
+    <h2>Featured Drinks</h2>
+    <div class="cards" id="menu-items">
+      <!-- Items inserted here by JS -->
+    </div>
+  </section>
+
+  <section class="cart">
+    <h2>Your Cart</h2>
+    <ul class="cart-items" id="cart-items">
+      <li>Your cart is empty.</li>
+    </ul>
+    <div class="cart-total" id="cart-total">Total: $0.00</div>
+    <button class="order-btn" id="order-now" disabled>Order Now</button>
+  </section>
+
+  <footer>
+    <p>© 2025 Sip&Go. Powered by caffeine and love.</p>
+  </footer>
+
+  <script>
+    // Sample menu data
+    const menuData = [
+      {
+        id: 1,
+        name: "Espresso Shot",
+        price: 3.5,
+        description: "Bold, rich espresso for a caffeine kick.",
+        img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93"
+      },
+      {
+        id: 2,
+        name: "Green Tea Latte",
+        price: 4.0,
+        description: "Soothing green tea with velvety steamed milk.",
+        img: "https://images.unsplash.com/photo-1527169402691-aefbe4e9fcfb"
+      },
+      {
+        id: 3,
+        name: "Chocolate Muffin",
+        price: 2.5,
+        description: "Decadent chocolate muffin, warm and gooey.",
+        img: "https://images.unsplash.com/photo-1541167760496-1628856ab772"
+      },
+      {
+        id: 4,
+        name: "Butter Croissant",
+        price: 3.0,
+        description: "Flaky, buttery croissant fresh from the oven.",
+        img: "https://images.unsplash.com/photo-1559628231-88dff2119f4a"
+      },
+      {
+        id: 5,
+        name: "Blueberry Muffin",
+        price: 2.75,
+        description: "Sweet muffin bursting with fresh blueberries.",
+        img: "https://images.unsplash.com/photo-1571091718767-c8b7dfd1db61"
+      },
+      {
+        id: 6,
+        name: "Granola Bar",
+        price: 2.0,
+        description: "Healthy and crunchy granola bar for an energy boost.",
+        img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836"
+      }
+    ];
+
+    const menuContainer = document.getElementById("menu-items");
+    const cartItemsContainer = document.getElementById("cart-items");
+    const cartTotalDisplay = document.getElementById("cart-total");
+    const orderNowBtn = document.getElementById("order-now");
+
+    let cart = {};
+
+    function renderMenu() {
+      menuData.forEach(item => {
+        const card = document.createElement("div");
+        card.classList.add("card");
+
+        card.innerHTML = `
+          <img src="${item.img}?auto=format&fit=crop&w=250&q=80" alt="${item.name}" />
+          <h3>${item.name}</h3>
+          <p>${item.description}</p>
+          <div class="price">$${item.price.toFixed(2)}</div>
+          <button class="btn" onclick="addToCart(${item.id})">Add to Cart</button>
+        `;
+        menuContainer.appendChild(card);
+      });
+    }
+
+    function addToCart(id) {
+      if (cart[id]) {
+        cart[id].qty += 1;
+      } else {
+        const item = menuData.find(i => i.id === id);
+        cart[id] = {...item, qty: 1};
+      }
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      if (cart[id]) {
+        cart[id].qty -= 1;
+        if (cart[id].qty <= 0) delete cart[id];
+        renderCart();
+      }
+    }
+
+    function renderCart() {
+      cartItemsContainer.innerHTML = "";
+      const cartKeys = Object.keys(cart);
+
+      if (cartKeys.length === 0) {
+        cartItemsContainer.innerHTML = "<li>Your cart is empty.</li>";
+        cartTotalDisplay.textContent = "Total: $0.00";
+        orderNowBtn.disabled = true;
+        return;
+      }
+
+      let total = 0;
+      cartKeys.forEach(id => {
+        const item = cart[id];
+        const itemTotal = item.price * item.qty;
+        total += itemTotal;
+
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <span>${item.name} x ${item.qty}</span>
+          <span>$${itemTotal.toFixed(2)}</span>
+          <button onclick="removeFromCart(${id})" style="background:none; border:none; color:#e74c3c; cursor:pointer;">&times;</button>
+        `;
+        cartItemsContainer.appendChild(li);
+      });
+
+      cartTotalDisplay.textContent = `Total: $${total.toFixed(2)}`;
+      orderNowBtn.disabled = false;
+    }
+
+    orderNowBtn.addEventListener("click", () => {
+      if (Object.keys(cart).length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+      // Here you would normally submit the order to your backend
+      alert("Thank you for your order! We'll get it ready soon ☕");
+      cart = {};
+      renderCart();
+    });
+
+    // Initialize menu
+    renderMenu();
+    renderCart();
+  </script>
+</body>
+</html>
+Not connected. Connecting in 2:07…
+Try now

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Orders - Sip&Go</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #ccc;
+      text-align: left;
+    }
+    th {
+      background: #3498db;
+      color: white;
+    }
+    .logout {
+      margin-top: 20px;
+      display: inline-block;
+      background: #e74c3c;
+      padding: 10px 20px;
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>All Orders (Admin Only)</h1>
+
+  <table>
+    <tr>
+      <th>Order ID</th>
+      <th>Customer</th>
+      <th>Items</th>
+      <th>Total</th>
+    </tr>
+
+    {% for order in orders %}
+    <tr>
+      <td>{{ order.id }}</td>
+      <td>{{ order.customer }}</td>
+      <td>{{ order.items | join(', ') }}</td>
+      <td>${{ order.total }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <a class="logout" href="{{ url_for('admin_logout') }}">Logout</a>
+</body>
+</html>
+
+Not connected. Connecting in 3:17…
+Try now
